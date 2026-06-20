@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnoza psychologiczna — test</title>
+<style>
+:root {
+  --bg1:#eef2ff;
+  --bg2:#fdf2f8;
+  --card:#ffffff;
+  --text:#171827;
+  --muted:#6b7280;
+  --primary:#6d5dfc;
+  --primary2:#8b5cf6;
+  --good:#16a34a;
+  --good-bg:#dcfce7;
+  --bad:#dc2626;
+  --bad-bg:#fee2e2;
+  --warn:#f59e0b;
+  --warn-bg:#fffbeb;
+  --border:#e5e7eb;
+  --shadow:0 22px 60px rgba(31,41,55,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top left, rgba(109,93,252,.25), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(236,72,153,.18), transparent 34%),
+    linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+.app{max-width:1040px;margin:0 auto;padding:28px}
+.hero{
+  min-height:84vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-card{
+  width:100%;
+  max-width:840px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:32px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero-main{padding:52px;text-align:center}
+.kicker{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#eef2ff;
+  color:#4f46e5;
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.02em;
+}
+h1{
+  font-size:clamp(36px,5vw,64px);
+  line-height:1;
+  margin:22px 0 16px;
+  letter-spacing:-.05em;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.55;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:28px 0;
+}
+.stat{
+  padding:16px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.stat strong{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--muted)}
+.control-box{
+  margin-top:26px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:end;
+}
+label{font-weight:800;font-size:14px;text-align:left}
+select{
+  display:block;
+  margin-top:8px;
+  min-width:190px;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:#fff;
+  font-size:16px;
+  outline:none;
+}
+button{
+  border:0;
+  border-radius:16px;
+  padding:15px 18px;
+  font-weight:900;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:white;
+  font-size:15px;
+  box-shadow:0 12px 30px rgba(109,93,252,.25);
+}
+button.secondary{
+  background:#fff;
+  color:#374151;
+  border:1px solid var(--border);
+  box-shadow:none;
+}
+button.report{
+  background:var(--warn-bg);
+  color:#92400e;
+  border:1px solid #fde68a;
+  box-shadow:none;
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+.screen{display:none}
+.screen.active{display:block}
+.quiz-shell{
+  max-width:860px;
+  margin:26px auto;
+}
+.top-nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.8);
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:800;
+  color:#374151;
+}
+.progress-wrap{
+  width:100%;
+  height:12px;
+  background:rgba(255,255,255,.65);
+  border-radius:999px;
+  overflow:hidden;
+  margin:14px 0 24px;
+  border:1px solid rgba(255,255,255,.7);
+}
+.progress{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#ec4899);transition:.25s}
+.question-card{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  padding:32px;
+}
+.source{
+  display:inline-flex;
+  margin-bottom:12px;
+  padding:7px 10px;
+  border-radius:999px;
+  background:#f3f4f6;
+  color:#6b7280;
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.question-title{
+  font-size:26px;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  margin:0 0 22px;
+}
+.answer{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  width:100%;
+  padding:16px;
+  margin:10px 0;
+  border:2px solid var(--border);
+  background:#fff;
+  border-radius:18px;
+  cursor:pointer;
+  transition:.16s;
+  line-height:1.42;
+}
+.answer:hover{
+  border-color:#c7d2fe;
+  transform:translateY(-1px);
+}
+.letter{
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#f3f4f6;
+  font-weight:900;
+  color:#4b5563;
+}
+.answer-text{padding-top:6px}
+.answer.correct{
+  border-color:var(--good);
+  background:var(--good-bg);
+}
+.answer.correct .letter{
+  background:var(--good);
+  color:#fff;
+}
+.answer.wrong{
+  border-color:var(--bad);
+  background:var(--bad-bg);
+}
+.answer.wrong .letter{
+  background:var(--bad);
+  color:#fff;
+}
+.answer.locked{cursor:default}
+.feedback{
+  margin-top:18px;
+  padding:16px;
+  border-radius:18px;
+  font-weight:900;
+  display:none;
+}
+.feedback.good{display:block;background:var(--good-bg);color:#166534}
+.feedback.bad{display:block;background:var(--bad-bg);color:#991b1b}
+.actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+.left-actions,.right-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.result-card{
+  max-width:760px;
+  margin:40px auto;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:32px;
+  box-shadow:var(--shadow);
+  padding:42px;
+  text-align:center;
+}
+.result-score{
+  font-size:64px;
+  line-height:1;
+  font-weight:1000;
+  letter-spacing:-.06em;
+  margin:12px 0;
+}
+.result-percent{
+  display:inline-flex;
+  padding:10px 16px;
+  border-radius:999px;
+  background:#eef2ff;
+  color:#4f46e5;
+  font-weight:900;
+}
+.review{
+  text-align:left;
+  margin-top:26px;
+  max-height:330px;
+  overflow:auto;
+  border-top:1px solid var(--border);
+  padding-top:16px;
+}
+.review-item{
+  padding:12px 0;
+  border-bottom:1px solid #f1f5f9;
+}
+.review-item b{display:block;margin-bottom:4px}
+.ok{color:var(--good);font-weight:900}
+.no{color:var(--bad);font-weight:900}
+@media(max-width:820px){
+  .app{padding:16px}
+  .hero-main{padding:30px 22px}
+  .stat-grid{grid-template-columns:1fr}
+  .question-card{padding:22px}
+  .question-title{font-size:21px}
+  .top-nav{align-items:flex-start;flex-direction:column}
+  .actions{flex-direction:column}
+  .left-actions,.right-actions{width:100%}
+  .left-actions button,.right-actions button{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="startScreen" class="screen active hero">
+  <div class="hero-card">
+    <div class="hero-main">
+      <span class="kicker">📚 TEST DO NAUKI</span>
+      <h1>Diagnoza psychologiczna</h1>
+      <p class="subtitle">Jeśli znajdziesz błędne pytanie, zgłoś je za pomocą przycisku „Zgłoś pytanie”.</p>
+
+      <div class="stat-grid">
+        <div class="stat"><strong id="statQuestions">0</strong><span>pytań w bazie</span></div>
+        <div class="stat"><strong>1</strong><span>poprawna odpowiedź</span></div>
+        <div class="stat"><strong>∞</strong><span>losowych podejść</span></div>
+      </div>
+
+      <div class="control-box">
+        <label>Ile pytań chcesz?
+          <select id="count"></select>
+        </label>
+        <button onclick="startQuiz()">Rozpocznij test</button>
+        <button class="secondary" onclick="quickAll()">Cała baza</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quizScreen" class="screen">
+  <div class="quiz-shell">
+    <div class="top-nav">
+      <div>
+        <span class="pill" id="counterPill">Pytanie 1 / 1</span>
+        <span class="pill" id="scorePill">Wynik: 0</span>
+      </div>
+      <button class="secondary" onclick="backHome()">Zakończ</button>
+    </div>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <div class="question-card" id="questionCard"></div>
+  </div>
+</section>
+
+<section id="resultScreen" class="screen">
+  <div class="result-card">
+    <span class="kicker">WYNIK KOŃCOWY</span>
+    <div class="result-score" id="finalScore">0 / 0</div>
+    <div class="result-percent" id="finalPercent">0%</div>
+    <p class="subtitle" id="resultText" style="margin-left:auto;margin-right:auto"></p>
+    <div>
+      <button onclick="startQuiz()">Jeszcze raz</button>
+      <button class="secondary" onclick="backHome()">Wróć do startu</button>
+    </div>
+    <div class="review" id="reviewBox"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const DATA = [{"q": "Testy mocy koncentrują się na:", "source": "tekst", "answers": [{"text": "czasie wykonania zadania", "correct": false}, {"text": "poprawności wykonania zadania", "correct": true}, {"text": "jakościowej interpretacji wytworu OB", "correct": false}, {"text": "uzyskaniu obrazu OB za pomocą jej samoopisu", "correct": false}]}, {"q": "Oddziaływanie na OB, bodźcem o znacznym stopniu niejednoznaczności w celu poznania interpretacji tego bodźca wiąże się z użyciem", "source": "tekst", "answers": [{"text": "Ustrukturyzowanych skal obserwacyjnych", "correct": false}, {"text": "Technik projekcyjnych", "correct": true}, {"text": "Testów mocy", "correct": false}, {"text": "Wielowymiarowych kwestionariuszy", "correct": false}]}, {"q": "Kiedy diagnosta uczciwie i jasno określa swoją rolę w relacji z OB, to opiera się na jednej z fundamentalnych wartości etycznych — jakiej?", "source": "tekst", "answers": [{"text": "Prawości", "correct": true}, {"text": "Kompetencji", "correct": false}, {"text": "Odpowiedzialności", "correct": false}, {"text": "Poszanowaniu praw i godności człowieka", "correct": false}]}, {"q": "Dążenie w procesie diagnozy do uzyskania odpowiedzi na pytanie: „co zrobić by osiągnąć pożądany stan?” wiąże się z jej funkcją:", "source": "tekst", "answers": [{"text": "Eksplanacyjną", "correct": false}, {"text": "Korekcyjną", "correct": true}, {"text": "Deskryptywną", "correct": false}, {"text": "Predykcyjną", "correct": false}]}, {"q": "Chcąc zastosować narzędzie w diagnozie indywidualnej (nie na potrzeby naukowe) przygotowane za granicą diagnosta powinien:", "source": "tekst", "answers": [{"text": "zorientować się, czy przygotowano polskie tłumaczenie narzędzia", "correct": false}, {"text": "ustalić, czy narzędzie posiada polską normalizację", "correct": false}, {"text": "sprawdzić, czy narzędzie uzyskało licencję autorów na stosowanie w Polsce", "correct": false}, {"text": "wszystkie odpowiedzi są prawidłowe", "correct": true}]}, {"q": "Jeśli jakąś procedurę diagnostyczną uznajemy za kwestionariusz, to oznacza, że:", "source": "tekst", "answers": [{"text": "mierzy nasilenie określonej cechy poprzez formę samoopisu", "correct": true}, {"text": "posiada pulę pytań, na które badany odpowiada przez własne skonstruowane zdanie", "correct": false}, {"text": "pozwala określić ukryte cechy w oparciu o obserwację bezpośrednich reakcji i zachowań osoby badanej", "correct": false}, {"text": "jest to zestawienie zadań, które badany ma wykonać w określonym czasie", "correct": false}]}, {"q": "Obserwacja polegająca na rejestrowaniu przez pewien wycinek czasu aktywności osoby badanej zawsze wtedy, kiedy ta aktywność się pojawi, to metoda:", "source": "tekst", "answers": [{"text": "próbek zdarzeń", "correct": true}, {"text": "próbek czasu", "correct": false}, {"text": "uczestnicząca", "correct": false}, {"text": "laboratoryjna", "correct": false}]}, {"q": "Istnieją ważne wymiary sojuszu roboczego w diagnozie, które można zmierzyć metodą kwestionariuszową. NIE należy do nich:", "source": "tekst", "answers": [{"text": "cel diagnozy", "correct": false}, {"text": "zadania, na które obie strony się zgadzają", "correct": false}, {"text": "efekt (rezultat) diagnozy", "correct": true}, {"text": "poziom więzi OB - diagnosta", "correct": false}]}, {"q": "Trafność międzykulturowa narzędzia diagnozy:", "source": "tekst", "answers": [{"text": "oznacza dobrze przeprowadzony proces adaptacji do nowej wersji językowej", "correct": false}, {"text": "jest związana z oparciem jego zawartości na modelach teoretycznych o potwierdzonej uniwersalności transkulturowej", "correct": true}, {"text": "jest trudniejsza do uzyskania przy wykorzystaniu zadań figuralnych (graficznych) niż słownych (tekstowych)", "correct": false}, {"text": "jest zapewniona już poprzez samą procedurę standaryzacji", "correct": false}]}, {"q": "Wywiad częściowo ustrukturalizowany:", "source": "tekst", "answers": [{"text": "charakteryzuje się wyższą rzetelnością niż wywiad ustrukturyzowany", "correct": false}, {"text": "opiera się jedynie na pytaniach zamkniętych", "correct": false}, {"text": "pozwala na pogłębione poznanie świata wewnętrznych przeżyć OB", "correct": false}, {"text": "umożliwia diagnostom modyfikację sposobu zadawania pytań ale nie ich celu i sensu", "correct": true}]}, {"q": "Diagnosta posiadający wysoki poziom kompetencji kulturowej będzie w kontakcie z osobą badaną:", "source": "tekst", "answers": [{"text": "opierał się na stereotypach kulturowych", "correct": false}, {"text": "stosował narzędzia neutralne kulturowo", "correct": true}, {"text": "wzmacniał postawę etnocentryzmu", "correct": false}, {"text": "minimalizował kontekst", "correct": false}]}, {"q": "Wskaż prawidłową kolejność kroków procesu diagnostycznego wg modelu Szustrowej:", "source": "tekst", "answers": [{"text": "operacjonalizacja wskaźników, postawienie hipotez", "correct": false}, {"text": "dobór wskaźników, wybór orientacji teoretycznej", "correct": false}, {"text": "sformułowanie hipotez diagnostycznych, określenie celu badania", "correct": false}, {"text": "wybór orientacji teoretycznej, postawienie pytań diagnostycznych", "correct": true}]}, {"q": "Kontakt pozorny przejawia się m.in.:", "source": "tekst", "answers": [{"text": "uważnością OB w trakcie procesu diagnozy", "correct": false}, {"text": "udzielaniem pogłębionych, rozbudowanych wypowiedzi przez OB", "correct": false}, {"text": "pojawieniem się u diagnosty przekonania „wiem co badany zaraz powie”", "correct": true}, {"text": "zaciekawieniem diagnosty i dążeniem do poznania motywów zachowań OB", "correct": false}]}, {"q": "Do metod określanych jako kwestionariusze zaliczamy:", "source": "tekst", "answers": [{"text": "próby zadaniowe i skale obserwacyjne", "correct": false}, {"text": "techniki oparte na zjawisku apercepcji i testy mocy", "correct": false}, {"text": "próby kliniczne, testy szybkości", "correct": false}, {"text": "inwentarze i skale", "correct": true}]}, {"q": "Wywiad ustrukturyzowany jako narzędzie diagnozy charakteryzuje się – wybierz odpowiedź błędną:", "source": "tekst", "answers": [{"text": "wyższą rzetelnością niż wywiad częściowo ustrukturyzowany", "correct": false}, {"text": "możliwością replikacji badania wyższą niż wywiad swobodny", "correct": false}, {"text": "zastosowaniem z większą ingerencją badacza w tworzenie pytań niż w wywiadzie częściowo ustrukturyzowanym", "correct": true}, {"text": "przydatnością w diagnozie skoncentrowanej na poszukiwaniu konkretnych objawów", "correct": false}]}, {"q": "Diagnoza funkcjonalna:", "source": "tekst", "answers": [{"text": "ma na celu rozpoznanie określonej jednostki chorobowej", "correct": false}, {"text": "wynika z modelu medycznego", "correct": false}, {"text": "określa mechanizm powstania zaburzenia", "correct": true}, {"text": "wszystkie odpowiedzi są prawidłowe", "correct": false}]}, {"q": "Przymierze w procesie diagnozowania:", "source": "tekst", "answers": [{"text": "jest tym samym co zawarcie kontraktu na diagnozę", "correct": false}, {"text": "to pojęcie zapożyczone z obszaru psychoterapii i tylko w tym obszarze powinno być stosowane", "correct": false}, {"text": "jest zjawiskiem dynamicznie zmieniającym się w czasie procesu diagnozy", "correct": true}, {"text": "zostaje ustanowione przez diagnostę niezależnie od woli osoby badanej", "correct": false}]}, {"q": "Kolejne etapy tworzenia wywiadu przedstawiają się następująco:", "source": "tekst", "answers": [{"text": "Analiza zachowań niewerbalnych badanego – cel – operacjonalizacja", "correct": false}, {"text": "Operacjonalizacja – ustalenie wskaźników – analiza reakcji badanego na pytania", "correct": false}, {"text": "Hipoteza – operacjonalizacja – ustalenie wskaźników", "correct": false}, {"text": "Wybór paradygmatu teoretycznego – ustalenie wskaźników – operacjonalizacja", "correct": true}]}, {"q": "Protodiagnozę osoby badanej diagnosta poznaje wg Paluchowskiego podczas:", "source": "tekst", "answers": [{"text": "fazy prediagnostycznej", "correct": true}, {"text": "w trakcie badania", "correct": false}, {"text": "uzyskuje ją w trakcie opisu i interpretacji wyników", "correct": false}, {"text": "ustalania wspólnie z osobą badaną możliwych interwencji", "correct": false}]}, {"q": "Wybierz zdanie prawdziwe na temat obserwacji:", "source": "tekst", "answers": [{"text": "Postawa obserwatora nie ma wpływu na wynik obserwacji", "correct": false}, {"text": "Ze względu na widoczność obserwatora dla badanego wyróżniamy obserwację naturalną bądź laboratoryjną", "correct": false}, {"text": "Spełnia wszystkie wymogi dotyczące poznania naukowego – to zamierzone, systematyczne poznawanie zachowania się ludzi", "correct": true}, {"text": "Zawsze powinna mieć charakter ustrukturyzowany i jawny", "correct": false}]}, {"q": "Zatrzymanie się poznawcze diagnosty na pierwszym wrażeniu, jakie wywarła na nim/niej osoba badana i prowadzenie wywiadu w taki sposób, by ten efekt potwierdzić, to aktywność, która wynika z:", "source": "tekst", "answers": [{"text": "efektu skupienia", "correct": false}, {"text": "efektu świeżości", "correct": false}, {"text": "heurystyki reprezentatywności", "correct": false}, {"text": "heurystyki zakotwiczenia (często w parze z efektem potwierdzenia / konfirmacji)", "correct": true}]}, {"q": "Wskaż odpowiedź, która prawidłowo przytacza pytania, jakie zadaje sobie diagnosta w procesie diagnozowania wg modelu Szustrowej:", "source": "tekst", "answers": [{"text": "Na jakiej orientacji teoretycznej oprę się w rozumieniu osoby badanej? W jaki sposób zoperacjonalizuję przyjęte na podstawie teorii wskaźniki?", "correct": true}, {"text": "Jakimi wskaźnikami będę posługiwać się, by zrozumieć funkcjonowanie osoby badanej? Jak ocenię moją interwencję?", "correct": false}, {"text": "W jaki sposób stworzę raport badania? Jakie podam zalecenia osobie badanej?", "correct": false}, {"text": "Jakie stawiam sobie hipotezy cząstkowe? Jak sformułuję opis przypadku?", "correct": false}]}, {"q": "By jakąś procedurę diagnostyczną można było uznać za test, musi ona spełniać warunki:", "source": "tekst", "answers": [{"text": "ma wystandaryzowany przebieg badania i instrukcję", "correct": false}, {"text": "posiada normy, które służą interpretacji wyniku osoby badanej", "correct": false}, {"text": "pozwala określić ukryte cechy w oparciu o reakcje i zachowania osoby badanej", "correct": false}, {"text": "wszystkie sformułowane odpowiedzi są prawidłowe", "correct": true}]}, {"q": "Kompetencja komunikacyjna diagnosty jest szczególnie przydatna podczas:", "source": "tekst", "answers": [{"text": "zbierania wywiadu i prowadzenia obserwacji", "correct": false}, {"text": "zawierania kontraktu i udzielania informacji zwrotnych (kluczowe dla komunikacji dwustronnej i dialogu)", "correct": true}, {"text": "przeprowadzania badania testami mocy", "correct": false}, {"text": "formułowania hipotezy diagnostycznej i budowania wniosków", "correct": false}]}, {"q": "O rozwoju dobrego kontaktu diagnostycznego świadczy:", "source": "tekst", "answers": [{"text": "dekoncentracja diagnosty i poczucie, że wie, co zaraz powie osoba badana", "correct": false}, {"text": "zawarcie kontraktu", "correct": false}, {"text": "synchronizacja gestów i postawy diagnosty oraz osoby badanej (tzw. odzwierciedlenie/raport)", "correct": true}, {"text": "utrzymywanie stałego nastawienia z etapu prediagnostycznego przez obie strony procesu diagnostycznego", "correct": false}]}, {"q": "Diagnosta posiadający wysoki poziom kompetencji kulturowej będzie dążył do:", "source": "tekst", "answers": [{"text": "unikania stereotypów w poznawaniu osoby badanej", "correct": true}, {"text": "wyboru narzędzia zawsze i tylko neutralnego kulturowo", "correct": false}, {"text": "etnocentryzmu", "correct": false}, {"text": "minimalizowania kontekstu", "correct": false}]}, {"q": "Obserwacja, w której badacz przeprowadza rejestr reakcji w dowolnych porach, ale przez równe interwały czasu, to:", "source": "tekst", "answers": [{"text": "obserwacja swobodna", "correct": false}, {"text": "obserwacja jawna", "correct": false}, {"text": "metoda próbek czasu", "correct": true}, {"text": "metoda próbek zdarzeń", "correct": false}]}, {"q": "Diagnoza intelektu możliwa jest dzięki zastosowaniu Skali Inteligencji Wechslera – w Polsce możemy się posługiwać następującymi adaptacjami tego narzędzia:", "source": "tekst", "answers": [{"text": "wersji VI tej skali dla dzieci", "correct": false}, {"text": "wersji II tej skali dla dorosłych?", "correct": false}, {"text": "wersji V tej skali dla dorosłych", "correct": false}, {"text": "wersji III tej skali dla dzieci?", "correct": true}]}, {"q": "Diagnoza psychologiczna oparta na dowodach empirycznych (EBA):", "source": "tekst", "answers": [{"text": "podkreśla, że dobra diagnoza to taka, gdzie respektowano wymóg psychometrycznej dobroci stosowanych narzędzi i całkowicie wyeliminowano badanie technikami projekcyjnymi", "correct": false}, {"text": "podkreśla świadomy wybór celów diagnozowania, metod i konkretnych narzędzi i/lub procedur diagnostycznych.", "correct": true}, {"text": "podkreśla przewagę „twardych” danych naukowych nad „miękkimi” danymi klinicznymi, dlatego nie zezwala na prowadzenie wywiadu i obserwacji", "correct": false}, {"text": "wszystkie odpowiedzi są błędne", "correct": false}]}, {"q": "Techniki projekcyjne – wskaż prawdziwą charakterystykę:", "source": "tekst", "answers": [{"text": "to narzędzia o wysokim stopniu ustandaryzowania procedury badania", "correct": false}, {"text": "są doskonale przygotowane do diagnozy osobowości", "correct": false}, {"text": "opierają się na oddziaływaniu na osobę badaną bodźcami o znacznym stopniu niejednoznaczności", "correct": true}, {"text": "są całkowicie zdyskredytowanymi metodami diagnozy psychologicznej", "correct": false}]}, {"q": "Standardy diagnozowania wyznaczają warunki wstępne prowadzenia diagnozy psychologicznej, są to:", "source": "tekst", "answers": [{"text": "psycholog musi być zawsze gotowy do zrealizowania zlecenia diagnozy", "correct": false}, {"text": "psycholog podejmuje się diagnozy tylko wtedy, kiedy możliwe jest oparcie się na wiedzy naukowej, by udzielić odpowiedzi diagnostycznej", "correct": true}, {"text": "psycholog podejmuje się wykonania usługi diagnostycznej niezależnie od posiadania określonej postawy etycznej", "correct": false}, {"text": "psycholog realizuje diagnozę mając na celu wyłącznie udzielenie odpowiedzi na zagadnienie", "correct": false}]}, {"q": "Dbałość o samostanowienie i autonomię osoby badanej, uszanowanie jej przynależności grupowej, to przejaw jakiej nadrzędnej wartości etycznej?", "source": "tekst", "answers": [{"text": "prawość", "correct": false}, {"text": "poszanowanie praw i godności", "correct": true}, {"text": "odpowiedzialność", "correct": false}, {"text": "kompetencja", "correct": false}]}, {"q": "Behawioralne potwierdzanie jest zjawiskiem, w którym:", "source": "tekst", "answers": [{"text": "badacz dąży do potwierdzenia swej hipotezy wynikającej z pierwszego wrażenia o osobie badanej", "correct": false}, {"text": "na skutek otwierania się diagnosty, bardziej otwiera się w komunikacji osoba badana", "correct": false}, {"text": "w sposób nieświadomy osoba badana dostosowuje się do przekonań diagnosty, jakie ma on na temat tej osoby badanej (tzw. samospełniająca się przepowiednia w relacji)", "correct": true}, {"text": "dochodzi do heurystyki zakotwiczenia i trudności w poszerzeniu perspektywy patrzenia na osobę badaną przez diagnostę", "correct": false}]}, {"q": "Dążenie w diagnozie do uzyskania odpowiedzi na pytanie: „dlaczego tak właśnie jest?” wiąże się z jej funkcją:", "source": "tekst", "answers": [{"text": "eksplanacyjną (wyjaśniającą)", "correct": true}, {"text": "korekcyjną", "correct": false}, {"text": "deskryptywną", "correct": false}, {"text": "predykcyjną", "correct": false}]}, {"q": "Diagnosta posiadający niski poziom kompetencji kulturowej będzie w kontakcie z osobą badaną:", "source": "tekst", "answers": [{"text": "unikał stereotypów kulturowych", "correct": false}, {"text": "stosował narzędzia neutralne kulturowo", "correct": false}, {"text": "ograniczał postawę etnocentryzmu", "correct": false}, {"text": "minimalizował kontekst (ignorował wpływ kultury i środowiska na zachowanie klienta)", "correct": true}]}, {"q": "Diagnoza intelektu osób dorosłych w Polsce jest możliwa dzięki zastosowaniu:", "source": "tekst", "answers": [{"text": "Skali Inteligencji Wechslera adaptacja II wersji tego narzędzia (WAIS-R(PL)), Skali Stanford-Binet 5 , który bazuje na oryginalnym WAIS-II).", "correct": true}, {"text": "Międzynarodowej Wykonaniowej Skali Leitera, Kolorowego Testu Matryc Ravena", "correct": false}, {"text": "DSR, Skali Stanford-Binet 5", "correct": false}, {"text": "Skali Inteligencji Wechslera adaptacja V wersji tego narzędzia, Kolorowego Testu Matryc Ravena", "correct": false}]}, {"q": "Diagnoza różnicowa:", "source": "tekst", "answers": [{"text": "jest pomocna w rozpoznaniu określonej jednostki chorobowej (polega na wykluczaniu innych możliwych jednostek w celu postawienia właściwej diagnozy nozologicznej)", "correct": true}, {"text": "wynika z modelu społecznego diagnozy", "correct": false}, {"text": "określa mechanizm powstania zaburzenia", "correct": false}, {"text": "wszystkie odpowiedzi są prawidłowe", "correct": false}]}, {"q": "Do metod określanych jako narzędzia projekcyjne zaliczamy:", "source": "tekst", "answers": [{"text": "Próby zadaniowe i skale obserwacyjne", "correct": false}, {"text": "Techniki oparte na zjawisku apercepcji (np. test TAT)", "correct": true}, {"text": "Testy mocy, testy szybkości", "correct": false}, {"text": "Inwentarze i skale", "correct": false}]}, {"q": "Gotowość do udzielania profesjonalnej pomocy w każdych okolicznościach i unikanie krzywdzenia innych, to przejaw jakiej nadrzędnej wartości etycznej?", "source": "tekst", "answers": [{"text": "prawość", "correct": false}, {"text": "poszanowanie praw i godności", "correct": false}, {"text": "odpowiedzialność", "correct": true}, {"text": "kompetencja", "correct": false}]}, {"q": "Jedną z podstaw do tworzenia dobrego kontaktu diagnostycznego jest:", "source": "tekst", "answers": [{"text": "dekoncentracja diagnosty i poczucie, że wie, co zaraz powie osoba badana", "correct": false}, {"text": "zawarcie kontraktu", "correct": true}, {"text": "bezwzględnie stałe utrzymywanie kontaktu wzrokowego diagnosty z osobą badaną", "correct": false}, {"text": "utrzymywanie przez diagnostę nastawienia z etapu prediagnostycznego w zgodzie z efektem „halo”", "correct": false}]}, {"q": "Kolejne etapy tworzenia wywiadu przedstawiają się następująco:", "source": "tekst", "answers": [{"text": "Analiza zachowań niewerbalnych badanego – cel – operacjonalizacja", "correct": false}, {"text": "Operacjonalizacja – ustalenie wskaźników – analiza reakcji badanego na pytania", "correct": false}, {"text": "Ustalanie wskaźników – operacjonalizacja – wybór teorii", "correct": false}, {"text": "Postawienie hipotezy – ustalenie wskaźników – operacjonalizacja", "correct": true}]}, {"q": "W którym z modeli diagnozy znalazły swoje odzwierciedlenie wytyczne Europejskiego Stowarzyszenia Diagnozy Psychologicznej (EAPA)?", "source": "tekst", "answers": [{"text": "Pięciu kroków Szustrowej", "correct": false}, {"text": "Paluchowskiego", "correct": false}, {"text": "GAP (Guidelines for the Assessment Process)", "correct": true}, {"text": "Maloneya i Warda", "correct": false}]}, {"q": "Wg modelu Paluchowskiego sformułowanie problemu diagnostycznego w języku psychologicznym zachodzi podczas:", "source": "tekst", "answers": [{"text": "fazy prediagnostycznej", "correct": true}, {"text": "fazy badania i wstępnych decyzji", "correct": false}, {"text": "etapu opisu i interpretacji wyników", "correct": false}, {"text": "ustalania wspólnie z osobą badaną możliwych interwencji", "correct": false}]}, {"q": "Wybierz zdanie fałszywe na temat obserwacji:", "source": "tekst", "answers": [{"text": "Postawa obserwatora nie ma wpływu na wynik obserwacji", "correct": true}, {"text": "Ze względu na widoczność obserwatora dla badanego wyróżniamy obserwację jawną bądź ukrytą", "correct": false}, {"text": "To zamierzone, systematyczne poznawanie zachowania się ludzi", "correct": false}, {"text": "Może mieć charakter ustrukturyzowany lub swobodny", "correct": false}]}, {"q": "Wywiad ustrukturyzowany jako narzędzie diagnozy charakteryzuje się – wybierz odpowiedź prawidłową:", "source": "tekst", "answers": [{"text": "niższą rzetelnością niż wywiad częściowo ustrukturyzowany", "correct": false}, {"text": "możliwością replikowania badania wyższą niż przy wywiadzie swobodnym", "correct": true}, {"text": "przeprowadzaniem z większą ingerencją badacza w tworzenie pytań niż w wywiadzie częściowo ustrukturyzowanym", "correct": false}, {"text": "przydatnością w diagnozie skoncentrowanej na poszukiwaniu wewnętrznego świata przeżyć pacjenta", "correct": false}]}, {"q": "Zasadę diagnozy psychologicznej opartej na dowodach empirycznych (EBA):", "source": "tekst", "answers": [{"text": "została wypracowana przez zespół diagnostów z Polskiego Towarzystwa Psychiatrycznego", "correct": false}, {"text": "rekomenduje wybór metod i narzędzi pomiarowych o jak najlepszej jakości oraz wdrażanie monitorowania i kontroli procesu diagnostycznego", "correct": true}, {"text": "podkreśla wyższość „twardych” danych naukowych nad „miękkimi” danymi klinicznymi, dlatego nie zezwala na prowadzenie wywiadu swobodnego", "correct": false}, {"text": "wskazuje na bezwzględną przewagę przewidywań statystycznych nad klinicznymi", "correct": false}]}, {"q": "Większość wywiadów stosowanych w procesie selekcji i rekrutacji to wywiady:", "source": "tekst", "answers": [{"text": "swobodne", "correct": false}, {"text": "częściowo ustrukturalizowane", "correct": true}, {"text": "analityczne", "correct": false}, {"text": "panelowe", "correct": false}]}, {"q": "Jak nazywa się właściwość testu psychologicznego odnosząca się do sformalizowanej i opisanej w podręczniku testowym procedury przeprowadzania badania, dającej gwarancję, że za każdym razem sposób przebiegu badania będzie taki sam?", "source": "tekst", "answers": [{"text": "standaryzacja", "correct": true}, {"text": "normalizacja", "correct": false}, {"text": "obiektywność", "correct": false}, {"text": "rzetelność", "correct": false}]}, {"q": "Testy polegające na tym, że osoba badana ma do wykonania jakieś konkretne, ustrukturyzowane zadanie, to:", "source": "tekst", "answers": [{"text": "kwestionariusze", "correct": false}, {"text": "metody projekcyjne", "correct": false}, {"text": "metody zadaniowe", "correct": true}, {"text": "metody projekcyjno-kwestionariuszowe", "correct": false}]}, {"q": "Czym różnią się skale od inwentarzy?", "source": "tekst", "answers": [{"text": "liczbą pozycji testowych", "correct": false}, {"text": "odwołują się do samowiedzy osoby badanej", "correct": false}, {"text": "mierzą pojedynczy konstrukt psychologiczny .", "correct": true}, {"text": "zawierają poprawne i błędne odpowiedzi", "correct": false}]}, {"q": "Które zdanie nie jest prawdziwe w odniesieniu do badania kwestionariuszowego?", "source": "tekst", "answers": [{"text": "kwestionariusze różnią się pomiędzy sobą liczbą pozycji testowych", "correct": false}, {"text": "w badaniu kwestionariuszowym wpływ osoby diagnozującej na przebieg badania jest niewielki", "correct": false}, {"text": "badanie kwestionariuszowe można przeprowadzać grupowo", "correct": false}, {"text": "czas badania kwestionariuszowego jest zawsze ograniczony", "correct": true}]}, {"q": "Zaznacz, w którym kontekście psycholog nie zastosuje badania kwestionariuszowego:", "source": "tekst", "answers": [{"text": "diagnoza indywidualna", "correct": false}, {"text": "badania naukowe", "correct": false}, {"text": "diagnoza sądowa", "correct": false}, {"text": "badanie gotowości szkolnej", "correct": true}]}, {"q": "Największą trafnością wewnętrzną charakteryzuje się obserwacja:", "source": "tekst", "answers": [{"text": "naturalna", "correct": false}, {"text": "laboratoryjna .", "correct": true}, {"text": "pośrednia", "correct": false}, {"text": "bezpośrednia", "correct": false}]}, {"q": "Zaznacz, które zdanie jest prawdziwe:", "source": "tekst", "answers": [{"text": "testami indywidualnymi możemy badać jednorazowo dwie osoby", "correct": false}, {"text": "testami indywidualnymi możemy badać jednorazowo grupę osób", "correct": false}, {"text": "testami grupowymi możemy badać pojedyncze osoby", "correct": true}, {"text": "testami indywidualnymi możemy badać jedynie jedną osobę, a grupowymi jedynie grupy osób", "correct": false}]}, {"q": "Testy składające się z wielu zadań, ułożonych od najłatwiejszego do najtrudniejszego, gdzie dla wyniku istotna jest poprawność rozwiązania, a nie szybkość wykonania, to testy:", "source": "tekst", "answers": [{"text": "szybkości", "correct": false}, {"text": "mocy", "correct": true}, {"text": "pozornej szybkości", "correct": false}, {"text": "osiągnięć", "correct": false}]}, {"q": "W jakich sytuacjach psycholog może ujawnić poufne informacje, które otrzymał od klienta podczas badania?", "source": "tekst", "answers": [{"text": "gdy jest poważnie zagrożone czyjeś zdrowie lub życie", "correct": true}, {"text": "nie ma takiej sytuacji, psycholog nie może ujawnić takich informacji w żadnych okolicznościach", "correct": false}, {"text": "gdy klient jest niepełnoletni, a jego interesy reprezentuje opiekun prawny", "correct": false}, {"text": "gdy klient nie robi tajemnicy z danych kwalifikowanych jako poufne", "correct": false}]}, {"q": "Skale rozwojowe to:", "source": "tekst", "answers": [{"text": "forma testu zdolności", "correct": false}, {"text": "forma testu intelektu", "correct": true}, {"text": "forma testu mierzącego sprawność konkretnej funkcji", "correct": false}, {"text": "forma testu w którym zawarte są zadania słowne, bezsłowne i mieszane", "correct": false}]}, {"q": "W którym z wymienionych przypadków badania diagnostyczne mogą odbywać się bez zgody klienta?", "source": "tekst", "answers": [{"text": "badanie jest wykonywane na zlecenie wymiaru sprawiedliwości .", "correct": false}, {"text": "kwalifikacja do służby więziennej", "correct": false}, {"text": "kwalifikacja do służby wojskowej", "correct": false}, {"text": "we wszystkich wymienionych tutaj przypadkach", "correct": true}]}, {"q": "Przykładem modelu diagnozy, w którym relacja jest silnie asymetryczna, jest:", "source": "tekst", "answers": [{"text": "model medyczny", "correct": true}, {"text": "model psychospołeczny", "correct": false}, {"text": "model akulturowy", "correct": false}, {"text": "model kulturowy", "correct": false}]}, {"q": "Aby zidentyfikować i zrozumieć mechanizmy będące podłożem danego zachowania oraz zaproponować pomocną interwencję, wykorzystujemy diagnozę:", "source": "tekst", "answers": [{"text": "różnicową", "correct": false}, {"text": "nozologiczną", "correct": false}, {"text": "funkcjonalną", "correct": true}, {"text": "biomedyczna", "correct": false}]}, {"q": "Tak zwane kryteria Dauberta zostały przedstawione w literaturze w postaci:", "source": "tekst", "answers": [{"text": "pięciu kardynalnych zasad naukowego poznania", "correct": false}, {"text": "ośmiu podstawowych zasad naukowego poznania", "correct": false}, {"text": "sześciu pytań o wskaźniki naukowej trafności", "correct": false}, {"text": "sześciu pytań o wskaźniki naukowej rzetelności", "correct": true}]}, {"q": "Materiałem bodźcowym w zadaniach projekcyjnych są treści:", "source": "tekst", "answers": [{"text": "pozostające w konflikcie", "correct": false}, {"text": "o dużym poziomie złożoności", "correct": false}, {"text": "wieloznaczne (niejednoznaczność pozwala na rzutowanie własnych stanów i motywów)", "correct": true}, {"text": "nieznane osobie badanej", "correct": false}]}, {"q": "Które z poniższych zdań jest prawdziwe w odniesieniu do Skali Inteligencji Wechslera dla dorosłych?", "source": "tekst", "answers": [{"text": "wynik w skali bezsłownej lepiej obrazuje poziom inteligencji skrystalizowanej niż płynnej", "correct": false}, {"text": "wynik w skali słownej lepiej obrazuje poziom inteligencji skrystalizowanej niż płynnej (skala słowna mocno angażuje wiedzę zmagazynowaną i doświadczenie)", "correct": true}, {"text": "wynik w skali słownej lepiej obrazuje poziom inteligencji płynnej niż skrystalizowanej", "correct": false}, {"text": "to zależy od wyników badania", "correct": false}]}, {"q": "Która z wymienionych cech relacji diagnostycznej nie ma zastosowania w relacji biegły sądowy – osoba badana?", "source": "tekst", "answers": [{"text": "struktura relacji narzucona przez biegłego", "correct": false}, {"text": "relacja oparta na ocenie, często powodująca antagonizmy", "correct": false}, {"text": "postawa biegłego wspierająca, pełna akceptacji i empatii .", "correct": true}, {"text": "postawa biegłego poznawcza, neutralna, obiektywna, zdystansowana", "correct": false}]}, {"q": "Jaki status prawny mają orzeczenia dla potrzeb zakładu karnego?", "source": "tekst", "answers": [{"text": "obligatoryjne, rozstrzygające, samodzielne", "correct": false}, {"text": "obligatoryjne, nierozstrzygające, samodzielne", "correct": true}, {"text": "nieobligatoryjne, nierozstrzygające, niesamodzielne", "correct": false}, {"text": "żadna z powyższych odpowiedzi nie jest prawdziwa", "correct": false}]}, {"q": "Skala pozytywnej autoprezentacji w badaniu kwestionariuszowym służy do pomiaru:", "source": "tekst", "answers": [{"text": "poziomu adekwatnej samooceny osoby badanej", "correct": false}, {"text": "poziomu samooceny osoby badanej", "correct": false}, {"text": "poziomu zafałszowania wyników przez osobę badaną (tzw. skala kłamstwa lub aprobaty społecznej)", "correct": true}, {"text": "zdolności osoby badanej w znajdowaniu swoich mocnych stron", "correct": false}]}, {"q": "Dwie fundamentalne kompetencje w diagnozie psychologicznej to:", "source": "tekst", "answers": [{"text": "świadomość różnorodności, świadomość własnych ograniczeń", "correct": false}, {"text": "świadomość różnorodności, świadomość etyczna", "correct": true}, {"text": "świadomość własnych ograniczeń, świadomość etyczna", "correct": false}, {"text": "świadomość różnorodności, znajomość testów psychologicznych", "correct": false}]}, {"q": "Diagnoza projekcyjna jest oparta na rozumieniu projekcji jako:", "source": "tekst", "answers": [{"text": "przypisywaniu innej osobie lub obiektowi własnych nieacceptowanych właściwości i cech", "correct": false}, {"text": "przypisywaniu innej osobie lub obiektowi własnych właściwości, cech, motywów, uczuć itp.", "correct": false}, {"text": "nadawania bodźcom świata zewnętrznego indywidualnych znaczeń, wyrażających własne cechy, właściwości, motywy, stany emocjonalne itp.", "correct": true}, {"text": "usprawiedliwiania, uzasadniania własnych zachowań – ich racjonalizacji", "correct": false}]}, {"q": "Czy w procesie diagnozowania zachodzą zjawiska społeczne, takie jak w wielu innych sytuacjach międzyludzkich?", "source": "tekst", "answers": [{"text": "nie", "correct": false}, {"text": "tak", "correct": true}, {"text": "to zależy od kompetencji diagnosty", "correct": false}, {"text": "to zależy od otwartości osoby diagnozowanej", "correct": false}]}, {"q": "Zadanie polegające na użyciu specjalnie przygotowanego zestawu zadań, których wykonanie angażuje diagnozowane funkcje to:", "source": "tekst", "answers": [{"text": "próba diagnostyczna", "correct": false}, {"text": "metoda zadaniowa", "correct": true}, {"text": "scenotest", "correct": false}, {"text": "próba empiryczna", "correct": false}]}, {"q": "Podczas spotkania diagnostycznego osobą uruchamiającą osobiste nastawienie do tej sytuacji jest:", "source": "tekst", "answers": [{"text": "zawsze klient", "correct": false}, {"text": "zawsze diagnosta", "correct": false}, {"text": "osoba zlecająca diagnozę", "correct": false}, {"text": "diagnosta i klient (obie strony wchodzą do sytuacji ze swoimi skryptami i nastawieniem)", "correct": true}]}, {"q": "Jak się nazywa zjawisko polegające na tym, że uczestnik badania w sposób automatyczny dostosowuje swój poziom otwartości w wywiadzie diagnostycznym do poziomu otwartości psychologa?", "source": "tekst", "answers": [{"text": "behawioralne potwierdzanie", "correct": false}, {"text": "nieświadoma akomodacja (lub ogólnie pojęta wzajemność/asymilacja w komunikacji)", "correct": true}, {"text": "imitacja nieintencjonalna", "correct": false}, {"text": "uruchomienia skryptu", "correct": false}]}, {"q": "Etnocentryzm oznacza (wskaż najlepszą odpowiedź):", "source": "tekst", "answers": [{"text": "tendencję do używania norm własnej grupy jako standardów w percepcji innych grup", "correct": true}, {"text": "uznanie wyższości grupy obcej nad własną", "correct": false}, {"text": "respektowanie norm kulturowych innych grup i jednostek", "correct": false}, {"text": "uznanie wyższości grupy obcej nad własną", "correct": false}]}, {"q": "Jeżeli osoba badana odmówi wykonania testu Słownik w Skali Wechslera, to niemożliwe jest obliczenie wyników w:", "source": "tekst", "answers": [{"text": "skali słownej", "correct": false}, {"text": "skali bezsłownej", "correct": false}, {"text": "skali ogólnej", "correct": false}, {"text": "prawidłowe odpowiedzi A i C", "correct": true}]}, {"q": "Który z poniższych zestawów zawiera wyłącznie konkretne kategorie kodowania na skalach?", "source": "tekst", "answers": [{"text": "uprzejmie wita się z gośćmi, dba o zdrowie, unika hałasu", "correct": false}, {"text": "podczas zabiegów zakłada rękawiczki, słodzi herbatę, troszczy się o zwierzęta", "correct": false}, {"text": "utrzymuje porządek na biurku, ulega presji, sprawdza kaloryczność posiłków", "correct": false}, {"text": "do czytania zakłada okulary, pali papierosy, dotrzymuje terminów wykonania zadań (To są bezpośrednio obserwowalne, konkretne zachowania bez elementów wnioskowania/interpretacji).", "correct": true}]}, {"q": "Jak nazywa się właściwość testu psychologicznego, dzięki której możliwe jest odniesienie wyników uzyskanych przez konkretną osobę badaną do wyników uzyskanych przez daną populację?", "source": "tekst", "answers": [{"text": "trafność", "correct": false}, {"text": "normalizacja", "correct": true}, {"text": "obiektywność", "correct": false}, {"text": "rzetelność", "correct": false}]}, {"q": "Pytanie, czy technika stanowiąca podstawę dowodu została poddana tak zwanej ślepej recenzji (peer review), zawarte jest w:", "source": "tekst", "answers": [{"text": "kryteriach Bayesa", "correct": false}, {"text": "postulatach Sarbina", "correct": false}, {"text": "postulatach Meehla", "correct": false}, {"text": "kryteriach Dauberta", "correct": true}]}, {"q": "Jak nazywa się właściwość testu psychologicznego odnosząca się do dokładności i spójności wyników w czasie, uzyskanych przez osobę badaną w danym teście?", "source": "tekst", "answers": [{"text": "standaryzacja", "correct": false}, {"text": "normalizacja", "correct": false}, {"text": "obiektywność", "correct": false}, {"text": "rzetelność", "correct": true}]}, {"q": "zaznacz, która właściwość nie jest właściwością testu psychologicznego", "source": "tekst", "answers": [{"text": "normalizacja", "correct": false}, {"text": "standaryzacja", "correct": false}, {"text": "obiektywność", "correct": false}, {"text": "transparentność", "correct": true}, {"text": "rzetelność", "correct": false}, {"text": "trafność", "correct": false}]}, {"q": "Naukowcem, który krytykował „diagnozę kliniczną” rozumianą jako pozbawiony struktury, a przez to niepoprawny sposób wnioskowania, był:", "source": "zdjęcie", "answers": [{"text": "Meehl", "correct": false}, {"text": "Daubert", "correct": false}, {"text": "Sarbin", "correct": false}, {"text": "Meehl i Sarbin", "correct": true}]}, {"q": "W diagnozie opartej na dowodach podkreśla się znaczenie danych aktualnych, ponieważ:", "source": "zdjęcie", "answers": [{"text": "ich uwzględnianie obniża dokładność diagnozy", "correct": false}, {"text": "ich uwzględnienie zwiększa dokładność przewidywań w diagnozie", "correct": true}, {"text": "zrezygnowano z ich zastosowania w diagnozie psychologicznej", "correct": false}, {"text": "wszystkie odpowiedzi są nieprawidłowe", "correct": false}]}, {"q": "Do elementów budowania kontaktu w spotkaniu psycholog–osoba badana wg modelu Tickle-Degnen i Rosenthala należy:", "source": "zdjęcie", "answers": [{"text": "wzajemna uwaga", "correct": false}, {"text": "pozytywne nastawienie", "correct": false}, {"text": "koordynacja zachowań", "correct": false}, {"text": "wszystkie odpowiedzi są prawidłowe", "correct": true}]}, {"q": "Nieświadoma akomodacja jako kontekst społeczny badania oznacza, że:", "source": "zdjęcie", "answers": [{"text": "podczas badania zachodzi obustronny i w znacznym stopniu nieświadomy proces formowania się obrazu partnera tej interakcji", "correct": false}, {"text": "badanym nie jest obojętne, kto wykonuje badanie – choć zazwyczaj nie zdają sobie sprawy z tego, jaki wpływ wywiera diagnosta", "correct": false}, {"text": "istnieje współzależność między otwieraniem się, czyli self-disclosure, osoby badanej, a otwieraniem się psychologa, który z nią rozmawia", "correct": true}, {"text": "przekonania badacza na temat uczestnika badania mogą powodować, że badany może zacząć przejawiać zachowania zgodne z nimi", "correct": false}]}, {"q": "Przykładem modelu diagnozy, w którym relacja jest silnie asymetryczna jest:", "source": "zdjęcie", "answers": [{"text": "model medyczny", "correct": true}, {"text": "model psychospołeczny", "correct": false}, {"text": "model kulturowy", "correct": false}, {"text": "model interakcyjny", "correct": false}]}, {"q": "Czy w procesie diagnozowania zachodzą zjawiska społeczne, takie jak w wielu innych sytuacjach międzyludzkich?", "source": "zdjęcie", "answers": [{"text": "tak", "correct": true}, {"text": "nie", "correct": false}]}, {"q": "Procedura diagnostyczna w podejściu nomotetycznym musi być:", "source": "zdjęcie", "answers": [{"text": "wystandaryzowana", "correct": false}, {"text": "zobiektywizowana", "correct": false}, {"text": "znormalizowana", "correct": false}, {"text": "wszystkie odpowiedzi są prawidłowe", "correct": true}]}, {"q": "Psychoterapia to przykład następującej interwencji:", "source": "zdjęcie", "answers": [{"text": "modyfikacja warunków", "correct": false}, {"text": "modyfikacja ludzi", "correct": true}, {"text": "selekcja ludzi", "correct": false}, {"text": "selekcja warunków", "correct": false}]}, {"q": "Etnocentryzm oznacza (wskaż najlepszą odpowiedź):", "source": "zdjęcie", "answers": [{"text": "uznanie wyższości grupy obcej nad własną", "correct": false}, {"text": "podejmowanie wrogich zachowań wobec grup mniejszościowych", "correct": false}, {"text": "tendencję do używania norm własnej grupy jako standardów w percepcji innych grup", "correct": true}, {"text": "respektowanie norm kulturowych innych grup i jednostek", "correct": false}]}, {"q": "Narzędzia diagnostyczne z perspektywy EBA możesz scharakteryzować stosując twierdzenia Bayesa, czyli odnosząc się do:", "source": "zdjęcie", "answers": [{"text": "rzetelności narzędzia", "correct": false}, {"text": "trafności diagnostycznej wskaźnika lub testu", "correct": true}, {"text": "obiektywności testu", "correct": false}, {"text": "rzetelności narzędzia i trafności diagnostycznej wskaźnika lub testu", "correct": false}]}, {"q": "Kolejność etapów procesu EBPA, zaczynając od najwcześniejszego, to:", "source": "zdjęcie", "answers": [{"text": "Interwencja > Diagnoza jako ewaluacja > Hipoteza", "correct": false}, {"text": "Hipoteza > Interwencja > Diagnoza jako ewaluacja", "correct": true}, {"text": "Diagnoza jako ewaluacja > Hipoteza > Interwencja", "correct": false}, {"text": "Hipoteza > Diagnoza jako ewaluacja > Interwencja", "correct": false}]}, {"q": "Pytanie, czy technika stanowiąca podstawę dowodu, została poddana tak zwanej ślepej recenzji, czyli peer review jest zawarte w:", "source": "zdjęcie", "answers": [{"text": "kryteriach Dauberta", "correct": true}, {"text": "postulatach Meehla", "correct": false}, {"text": "postulatach Sarbina", "correct": false}, {"text": "kryteriach Bayesa", "correct": false}]}, {"q": "W spotkaniu diagnostycznym osobą uruchamiającą osobiste nastawienie do tej sytuacji jest:", "source": "zdjęcie", "answers": [{"text": "zawsze klient", "correct": false}, {"text": "zawsze diagnosta", "correct": false}, {"text": "diagnosta i klient", "correct": true}, {"text": "osoba zlecająca diagnozę", "correct": false}]}, {"q": "Tak zwane kryteria Dauberta zostały przedstawione w literaturze w postaci:", "source": "zdjęcie", "answers": [{"text": "sześciu pytań o wskaźniki naukowej rzetelności", "correct": true}, {"text": "sześciu pytań o wskaźniki naukowej trafności", "correct": false}, {"text": "siedmiu podstawowych zasad naukowego poznania", "correct": false}, {"text": "pięciu podstawowych zasad naukowego poznania", "correct": false}]}, {"q": "Narracyjne podejście Dana McAdamsa, w tym jego koncepcja „odkupicielskiego Ja”, jest przykładem podejścia:", "source": "zdjęcie", "answers": [{"text": "nomotetycznego", "correct": false}, {"text": "idiotetycznego", "correct": true}, {"text": "idiograficznego", "correct": false}, {"text": "analitycznego", "correct": false}]}, {"q": "Uczestnik/uczestniczka badania w sposób automatyczny dostosowuje swój poziom otwartości w wywiadzie diagnostycznym do poziomu otwartości psychologa/psycholożki – zjawisko to nosi nazwę:", "source": "zdjęcie", "answers": [{"text": "behawioralnego potwierdzania", "correct": false}, {"text": "uruchomienia skryptu", "correct": false}, {"text": "nieświadomej akomodacji", "correct": true}, {"text": "imitacji nieintencjonalnej", "correct": false}]}, {"q": "NIE charakteryzuje diagnozy różnicowej określenie:", "source": "zdjęcie", "answers": [{"text": "wywodzi się z medycyny, z którą dawniej psychologia kliniczna była nierozerwalnie związana", "correct": false}, {"text": "celem takiej diagnozy było wyłącznie rozpoznanie jednostki chorobowej", "correct": false}, {"text": "pozwala na wyjaśnienie problemu w terminach wybranej koncepcji psychologicznej", "correct": true}, {"text": "głównym autorem diagnozy jest psychiatra, a diagnoza wykonywana przez psychologa ma wyłącznie status pomocniczy", "correct": false}]}, {"q": "Rozbieżność zachowań testowych i rzeczywistych w procesie diagnostycznym wskazuje przede wszystkim na:", "source": "zdjęcie", "answers": [{"text": "podmiotowe uwarunkowania zachowań u pacjenta", "correct": false}, {"text": "konieczność skupienia się na objawach przedmiotowych w pierwszej kolejności", "correct": false}, {"text": "konieczność analizy czynników sytuacyjnych w etiologii zachowań pacjenta", "correct": true}, {"text": "konieczność skupienia się na objawach podmiotowych w pierwszej kolejności", "correct": false}]}, {"q": "Prawdą jest, że:", "source": "zdjęcie", "answers": [{"text": "diagnozowanie i wyjaśnianie to pojęcia tożsame w diagnozie psychologicznej", "correct": false}, {"text": "diagnozowanie i testowanie to pojęcia tożsame w diagnozie psychologicznej", "correct": false}, {"text": "diagnosta powinien wykazywać dużą ostrożność i ograniczone zaufanie w stosunku do danych pochodzących z sytuacji kryzysowej", "correct": true}, {"text": "izolowane lecz wyraziste zachowanie pacjenta często staje się podstawą właściwie postawionej diagnozy", "correct": false}]}, {"q": "Raport psychologiczny, który kierujemy do rodziców diagnozowanego dziecka:", "source": "zdjęcie", "answers": [{"text": "powinien zawierać głównie wyniki z testów psychologicznych", "correct": false}, {"text": "jako profesjonalnie napisany powinien zawierać przede wszystkim specjalistyczne określenia psychologiczne", "correct": false}, {"text": "powinien liczyć co najmniej 10 stron", "correct": false}, {"text": "powinien zawierać wnioski i zalecenia praktyczne", "correct": true}]}, {"q": "Do przygotowania wywiadu diagnostycznego używamy:", "source": "zdjęcie", "answers": [{"text": "modelu Szustrowej", "correct": true}, {"text": "modelu GAP", "correct": false}, {"text": "modelu APA", "correct": false}, {"text": "modelu McClellanda", "correct": false}]}, {"q": "Z punktu widzenia metodologii określenie „Osoba badana deklaruje, że lubi spędzać czas z przyjaciółmi” to:", "source": "zdjęcie", "answers": [{"text": "Wskaźnik", "correct": true}, {"text": "Operacjonalizacja", "correct": false}, {"text": "Hipoteza", "correct": false}, {"text": "Recypatia diagnosty", "correct": false}]}, {"q": "Diagnozowanie psychologiczne to postępowanie:", "source": "zdjęcie", "answers": [{"text": "Intuicyjne, oparte na doświadczeniu klinicznym psychologa", "correct": false}, {"text": "Naukowe, oparte na aktualnej wiedzy psychologicznej", "correct": true}, {"text": "Umykające opisowi naukowemu, twórcze, za każdym razem przebiegające odmiennie, charakterystyczne dla działań artystycznych", "correct": false}, {"text": "Wysoce wystandaryzowane, oparte przede wszystkim na metodach testowych", "correct": false}]}, {"q": "W metodzie wywiadu psychologicznego wskaźniki powinny być zbudowane zgodnie z kilkoma zasadami. Jedną z tych zasad jest to, że:", "source": "zdjęcie", "answers": [{"text": "wskaźnik powinien być sformułowany w kategoriach obserwacyjnych", "correct": true}, {"text": "wskaźnik powinien być idiograficzny", "correct": false}, {"text": "wskaźnik nie powinien dotyczyć treści nieświadomych", "correct": false}]}, {"q": "Największą trafnością wewnętrzną charakteryzuje się obserwacja:", "source": "zdjęcie", "answers": [{"text": "bezpośrednia", "correct": false}, {"text": "pośrednia", "correct": false}, {"text": "jawna (pod względem wiedzy)", "correct": false}, {"text": "ukryta (pod względem widoczności)", "correct": false}, {"text": "naturalna", "correct": false}, {"text": "laboratoryjna", "correct": true}]}, {"q": "Pewien psycholog podczas wywiadu diagnostycznego z osobą badaną zauważył na jej ramieniu liczne sińce. Pomyślał: prawdopodobnie partner osoby badanej stosuje wobec niej przemoc fizyczną. Ten psycholog zastosował obserwację:", "source": "zdjęcie", "answers": [{"text": "ambulatoryjną", "correct": false}, {"text": "ustrukturyzowaną", "correct": false}, {"text": "pośrednią", "correct": true}, {"text": "ukrytą (pod względem wiedzy)", "correct": false}, {"text": "uczestniczącą", "correct": false}, {"text": "naturalną", "correct": false}]}, {"q": "Podstawowe pytanie stawiane przez diagnostę CO TO JEST, jest charakterystyczne dla następującego modelu diagnozy:", "source": "zdjęcie", "answers": [{"text": "różnicowego", "correct": true}, {"text": "funkcjonalnego", "correct": false}, {"text": "interakcyjnego", "correct": false}, {"text": "psychospołecznego", "correct": false}]}, {"q": "Zmiany w modelach diagnozy psychologicznej na przestrzeni ostatnich lat odzwierciedlają się przede wszystkim w:", "source": "zdjęcie", "answers": [{"text": "skupieniu w coraz większym stopniu na deficytach i negatywnych właściwościach osoby badanej", "correct": false}, {"text": "dążeniu do relacji asymetrycznej z pacjentem, z dominującą rolą diagnosty i podporządkowaną pozycją pacjenta w procesie diagnostycznym", "correct": false}, {"text": "minimalizowaniu znaczenia kontekstu kulturowego i społecznego w procesie diagnozy na rzecz znaczenia indywidualnych właściwości pacjenta", "correct": false}, {"text": "ustanowieniu dwupodmiotowej relacji w procesie diagnostycznym", "correct": true}]}, {"q": "Reifikacja oznacza:", "source": "zdjęcie", "answers": [{"text": "przedmiotowe traktowanie pacjenta przez diagnostę", "correct": true}, {"text": "podmiotowe traktowanie pacjenta przez diagnostę", "correct": false}, {"text": "opinię konkretną na komunikacji z pacjentem", "correct": false}, {"text": "preferowanie informacji, które potwierdzają pierwszą hipotezę diagnosty dotyczącą zaburzeń u pacjenta", "correct": false}]}, {"q": "Relacja asymetryczna, przedmiotowe traktowanie pacjenta są charakterystyczne dla:", "source": "zdjęcie", "answers": [{"text": "interakcyjnego modelu diagnozy", "correct": false}, {"text": "różnicowego modelu diagnozy", "correct": true}, {"text": "psychospołecznego modelu diagnozy", "correct": false}, {"text": "funkcjonalnego modelu diagnozy", "correct": false}]}, {"q": "Magiczna wiara w wartość użytego słowa powodująca, iż badany uspokaja się słysząc nazwę swojego zaburzenia, czyniąc tym samym diagnozę odpowiedzialnym za dalsze leczenie, to:", "source": "zdjęcie", "answers": [{"text": "efekt diagnozy interakcyjnej", "correct": false}, {"text": "efekt Rumpelsztylcena", "correct": true}, {"text": "efekt diagnozy funkcjonalnej", "correct": false}, {"text": "efekt komunikacji zwrotnej", "correct": false}]}, {"q": "Skale rozwojowe to:", "source": "zdjęcie", "answers": [{"text": "forma testu intelektu", "correct": true}, {"text": "forma testu zdolności", "correct": false}, {"text": "forma testu mierzącego sprawność konkretnej funkcji", "correct": false}, {"text": "forma testu, w którym wymieszane są zadania werbalne i niewerbalne", "correct": false}]}, {"q": "Test do badania uwagi d2 to:", "source": "zdjęcie", "answers": [{"text": "niewerbalny test szybkości", "correct": true}, {"text": "niewerbalny test mocy", "correct": false}, {"text": "werbalny test szybkości", "correct": false}, {"text": "werbalny test mocy", "correct": false}]}, {"q": "Zaznacz, które zdanie jest prawdziwe:", "source": "zdjęcie", "answers": [{"text": "Badanie testem, czyli testowanie sprowadza się do podania osobie badanej arkusza testowego.", "correct": false}, {"text": "Wynik testu zawsze adekwatnie oddaje poziom możliwości czy opinię osoby badanej.", "correct": false}, {"text": "Osoby badane w badaniach testowych zawsze udzielają odpowiedzi zgodnych ze stanem faktycznym.", "correct": false}, {"text": "Testowanie to złożona umiejętność diagnostyczna, wymagająca od diagnosty odpowiedniej wiedzy i specyficznych kompetencji", "correct": true}]}, {"q": "Protodiagnoza:", "source": "zdjęcie", "answers": [{"text": "to wstępna diagnoza, która powstaje w procesie diagnostycznym wyłącznie w oparciu o metody jakościowe", "correct": false}, {"text": "to koncepcja pacjenta/pacjentki na temat własnego problemu, z jakim zgłasza się po pomoc, efekt działania mechanizmu kontroli społecznej", "correct": true}, {"text": "to ostateczna diagnoza postawiona w oparciu o integrację danych z wielu źródeł", "correct": false}, {"text": "to diagnoza oparta wyłącznie na metodach kwestionariuszowych", "correct": false}]}, {"q": "1. Określenie celu badania, 2. Wybór orientacji teoretycznej, 3. Sformułowanie hipotez i pytań diagnostycznych, 4. Dobór wskaźników, 5. Operacjonalizacja wskaźników – to etapy:", "source": "zdjęcie", "answers": [{"text": "procedury 5 pytań T. Szustrowej", "correct": true}, {"text": "modelu procesu diagnozowania W. J. Paluchowskiego", "correct": false}, {"text": "modelu GAP (Guidelines for Assessment Process) – wytyczne Europejskiego Stowarzyszenia Diagnozy Psychologicznej", "correct": false}, {"text": "modelu M. P. Maloneya i M. P. Warda", "correct": false}]}, {"q": "Symptomatologiczny sposób ujmowania danych diagnostycznych oznacza, że:", "source": "zdjęcie", "answers": [{"text": "dane (zachowania, emocje pacjenta) ujawnione w procesie diagnostycznym, występują także w pozatestowych sytuacjach", "correct": true}, {"text": "dane (zachowania, emocje pacjenta) uzyskane w procesie diagnostycznym mogą stanowić materiał do wnioskowania o przyczynach zachowań pozatestowych", "correct": false}, {"text": "na podstawie uzyskanych w procesie diagnostycznym danych można wyjaśniać zależności przyczynowo-skutkowe w zachowaniach pacjenta", "correct": false}, {"text": "istnieją ogniwa wspólne łączące zachowania testowe i pozatestowe, a uzasadnia je wiedza teoretyczna", "correct": false}]}, {"q": "Aby zidentyfikować mechanizmy będące podłożem danego zachowania, zrozumieć je oraz zaproponować pomocną interwencję, wykorzystujemy diagnozę:", "source": "zdjęcie", "answers": [{"text": "nozologiczną", "correct": false}, {"text": "różnicową", "correct": false}, {"text": "funkcjonalną", "correct": true}, {"text": "biomedyczną", "correct": false}]}, {"q": "W wywiadzie wysoko ustrukturalizowanym za rzetelność i trafność wywiadu odpowiadają przede wszystkim:", "source": "zdjęcie", "answers": [{"text": "nie najsilniej wystandaryzowane elementy (np. gotowe odpowiedzi do wyboru), ale elementy dobrze określone na podstawie teorii (wskaźniki)", "correct": false}, {"text": "zakodowane wszystkie pytania oraz odpowiedzi", "correct": true}, {"text": "elementy pozwalające osiągnąć głęboki kontakt pomiędzy psychologiem a uczestnikiem badania", "correct": false}, {"text": "elementy związane z kulturową adaptacją danej metody wywiadu", "correct": false}]}, {"q": "Większość wywiadów w selekcji i rekrutacji to wywiady:", "source": "zdjęcie", "answers": [{"text": "swobodne", "correct": false}, {"text": "częściowo ustrukturalizowane", "correct": true}, {"text": "analityczne", "correct": false}, {"text": "panelowe", "correct": false}]}, {"q": "Jakie jest najlepsze uniwersalne pytanie diagnostyczne?", "source": "zdjęcie", "answers": [{"text": "jakie to jest/jakie to było?", "correct": true}, {"text": "co jest Pana/Pani największą trudnością?", "correct": false}, {"text": "Proszę mówić tak, jak Pan/Pani czuje.", "correct": false}, {"text": "Jak się Pan/Pani teraz czuje?", "correct": false}]}, {"q": "Diagnosta interpretuje dane z różnych technik diagnostycznych w następujący sposób:", "source": "zdjęcie", "answers": [{"text": "najpierw przeprowadza standardowe testy psychologiczne, potem na podstawie wyników buduje i przeprowadza wywiad, a wnioski końcowe to wnioski z tego wywiadu", "correct": false}, {"text": "analizuje wywiad i testy jednocześnie, wzbogacając wzajemnie wyniki obu technik", "correct": false}, {"text": "przeprowadza i analizuje osobno każdy z testów standardowych oraz wywiad psychologiczny, a integrowane są wnioski z każdej z technik", "correct": true}, {"text": "przeprowadza najpierw wywiad, potem na podstawie danych z wywiadu przeprowadza testy, a na podstawie ich wyników planuje kolejne wywiady", "correct": false}]}, {"q": "Zniekształcenie poznawcze określane jako konfirmacyjna strategia testowania hipotez polega na tym, że:", "source": "zdjęcie", "answers": [{"text": "psycholog przypisuje nadmiernie dużą wagę nietypowym informacjom dotyczącym diagnozowanej osoby", "correct": false}, {"text": "działa zgodnie z zasadą samospełniającej się przepowiedni", "correct": true}, {"text": "psycholog stara się pracować jak algorytm komputerowy, usuwając z siebie czynnik ludzki", "correct": false}, {"text": "psycholog korzystnie diagnozuje osoby, które uznaje za podobne do siebie, a niekorzystnie osoby odmienne", "correct": false}]}, {"q": "Czy w trakcie interpretacji wywiadu powinniśmy się domyślać tego, co osoba badana myśli i czuje?", "source": "zdjęcie", "answers": [{"text": "Tak, dlatego mamy wiedzę psychologiczną, aby widzieć więcej i głębiej.", "correct": false}, {"text": "Nie, powinniśmy jedynie przyporządkowywać dane do wskaźników.", "correct": false}, {"text": "Nie domyślać się, a interpretować, nie wypowiedzi osoby badanej, a zebrane dane – to się nazywa interpretacją teoretyczną materiału", "correct": true}, {"text": "Tak, ale tylko jako początkujący – doświadczeni diagności nie muszą się domyślać.", "correct": false}]}, {"q": "Który z poniższych kwestionariuszy ma specyficzną konstrukcję, w której osoba badana nie ustosunkowuje się do przedstawionych jej stwierdzeń, tylko jej zadaniem jest wybranie z listy przymiotników, które ją opisują?", "source": "zdjęcie", "answers": [{"text": "STAI", "correct": false}, {"text": "ACL", "correct": true}, {"text": "BDI", "correct": false}, {"text": "PROKOS", "correct": false}, {"text": "FCZ-KT", "correct": false}]}, {"q": "Zaznacz, które zdanie jest prawdziwe:", "source": "zdjęcie", "answers": [{"text": "Skale różnią się od inwentarzy liczbą pozycji testowych.", "correct": false}, {"text": "Skale różnią się od inwentarzy tym, że mogą zawierać skalę kłamstwa.", "correct": false}, {"text": "Skale różnią się od inwentarzy tym, że mierzą pojedynczy konstrukt psychologiczny.", "correct": true}, {"text": "Skale różnią się od inwentarzy tym, że są w nich „złe” i „dobre” odpowiedzi.", "correct": false}]}, {"q": "Zaznacz, w którym kontekście psycholog nie zastosuje badania kwestionariuszowego:", "source": "zdjęcie", "answers": [{"text": "badanie gotowości szkolnej", "correct": true}, {"text": "selekcja i rekrutacja", "correct": false}, {"text": "diagnoza indywidualna", "correct": false}, {"text": "badania naukowe", "correct": false}, {"text": "diagnoza sądowa", "correct": false}]}, {"q": "Trzy typy wywiadów to:", "source": "zdjęcie", "answers": [{"text": "wywiad instytucjonalny, osobisty i konfrontacyjny", "correct": false}, {"text": "wywiad modelowany, panelowy i funkcjonalny", "correct": false}, {"text": "wywiad ustrukturalizowany, częściowo ustrukturalizowany oraz z otwartą strukturą", "correct": true}, {"text": "wywiad analityczny, humanistyczny i poznawczy", "correct": false}]}, {"q": "Wywiad częściowo ustrukturalizowany zawiera:", "source": "zdjęcie", "answers": [{"text": "dokładnie określone pytania i możliwe odpowiedzi", "correct": false}, {"text": "cel i listę wstępnie określonych tematów, ale oparty jest na kontakcie", "correct": false}, {"text": "określony z góry cel oraz poruszane tematy, jednak badany i badający mają swobodę formułowania swoich odpowiedzi", "correct": true}, {"text": "żadna z odpowiedzi nie jest poprawna", "correct": false}]}, {"q": "Pula działań i układ warunków, w których można z największym prawdopodobieństwem osiągnąć dany rezultat w procesie diagnostycznym, to:", "source": "zdjęcie", "answers": [{"text": "prognoza pragmatyczna", "correct": false}, {"text": "prognoza operacyjna", "correct": true}, {"text": "prognoza podstawowa", "correct": false}, {"text": "retrognoza", "correct": false}]}, {"q": "Funkcja deskryptywno-ewaluatywna procesu diagnozowania odzwierciedla się w odpowiedzi na pytanie postawione przez diagnost(k)ę:", "source": "zdjęcie", "answers": [{"text": "„Dlaczego tak jest?”", "correct": false}, {"text": "„Jak jest?”", "correct": true}, {"text": "„Dlaczego będzie tak, a nie inaczej?”", "correct": false}, {"text": "„Co zrobić, żeby uzyskać pożądany stan?”", "correct": false}]}, {"q": "Analiza przypadku, organizowanie i raportowanie wyników, planowanie interwencji i ocena interwencji z odroczonym badaniem kontrolnym – to etapy procesu diagnozowania wyszczególnione w:", "source": "zdjęcie", "answers": [{"text": "modelu GAP (wytyczne Europejskiego Stowarzyszenia Diagnozy Psychologicznej)", "correct": true}, {"text": "modelu W. J. Paluchowskiego", "correct": false}, {"text": "modelu M.P. Maloneya i M.P. Warda", "correct": false}, {"text": "modelu 5 pytań T. Szustrowej", "correct": false}]}, {"q": "Podczas wywiadu:", "source": "zdjęcie", "answers": [{"text": "poziom kontaktu jest taki sam przez cały czas", "correct": false}, {"text": "kontakt jest najlepszy zwykle pod koniec spotkania", "correct": false}, {"text": "kontakt jest tak zindywidualizowany, że jego etapy nie mają znaczenia", "correct": false}, {"text": "kontakt jest najlepszy zwykle w środkowej części spotkania", "correct": true}]}, {"q": "Wywiad psychologiczny z definicji:", "source": "zdjęcie", "answers": [{"text": "jest jedną z metod badania określanych jako metody standardowe", "correct": false}, {"text": "jest formą pokazywania władzy przez psychologa osobom badanym", "correct": false}, {"text": "nie powinien być stosowany wobec osób powyżej 85. roku życia", "correct": false}, {"text": "jest rozmową prowadzoną w celu uzyskania określonych informacji", "correct": true}]}, {"q": "Dane diagnostyczne to:", "source": "zdjęcie", "answers": [{"text": "wypowiedzi osoby badanej – to, co osoba mówi, a nie to, czego się domyślamy", "correct": true}, {"text": "interpretacje słów osoby badanej", "correct": false}, {"text": "całokształt wypowiedzi i zachowań osoby badanej podczas spotkania z psychologiem", "correct": false}, {"text": "całokształt zachowań, uczuć i myśli osoby badanej w jej życiu", "correct": false}]}];
+
+let active = [];
+let current = 0;
+let score = 0;
+let locked = false;
+let results = [];
+
+function shuffle(a) {
+  return a.map(v => [Math.random(), v]).sort((x,y) => x[0]-y[0]).map(x => x[1]);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function initCounts() {
+  document.getElementById('statQuestions').textContent = DATA.length;
+  const sel = document.getElementById('count');
+  sel.innerHTML = '';
+  [10,20,30,40,50,75,100,DATA.length]
+    .filter((v,i,a) => v <= DATA.length && a.indexOf(v) === i)
+    .forEach(v => {
+      const o = document.createElement('option');
+      o.value = v;
+      o.textContent = v === DATA.length ? 'wszystkie (' + v + ')' : v;
+      sel.appendChild(o);
+    });
+}
+
+function quickAll() {
+  document.getElementById('count').value = DATA.length;
+  startQuiz();
+}
+
+function startQuiz() {
+  const n = parseInt(document.getElementById('count').value || DATA.length);
+  active = shuffle(DATA).slice(0, n).map(q => ({...q, answers: shuffle(q.answers)}));
+  current = 0;
+  score = 0;
+  locked = false;
+  results = [];
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  locked = false;
+  const q = active[current];
+  const card = document.getElementById('questionCard');
+  const letters = ['A','B','C','D','E','F'];
+
+  document.getElementById('counterPill').textContent = 'Pytanie ' + (current + 1) + ' / ' + active.length;
+  document.getElementById('scorePill').textContent = 'Wynik: ' + score;
+  document.getElementById('progress').style.width = ((current) / active.length * 100) + '%';
+
+  card.innerHTML = '';
+  const src = document.createElement('div');
+  src.className = 'source';
+  src.textContent = q.source === 'zdjęcie' ? 'pytanie ze zdjęcia' : 'pytanie z tekstu';
+  card.appendChild(src);
+
+  const h = document.createElement('h2');
+  h.className = 'question-title';
+  h.textContent = q.q;
+  card.appendChild(h);
+
+  q.answers.forEach((a, idx) => {
+    const div = document.createElement('div');
+    div.className = 'answer';
+    div.innerHTML = '<div class="letter">' + letters[idx] + '</div><div class="answer-text">' + a.text + '</div>';
+    div.onclick = () => chooseAnswer(idx);
+    card.appendChild(div);
+  });
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'feedback';
+  card.appendChild(fb);
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  actions.innerHTML = `
+    <div class="left-actions">
+      <button class="report" onclick="reportQuestion()">Zgłoś pytanie</button>
+      <button class="secondary" onclick="skipQuestion()">Pomiń</button>
+    </div>
+    <div class="right-actions">
+      <button id="nextBtn" onclick="nextQuestion()" disabled>Następne</button>
+    </div>
+  `;
+  card.appendChild(actions);
+}
+
+function chooseAnswer(idx) {
+  if (locked) return;
+  locked = true;
+
+  const q = active[current];
+  const answers = [...document.querySelectorAll('.answer')];
+  const chosen = q.answers[idx];
+  const correctIndex = q.answers.findIndex(a => a.correct);
+  const isCorrect = !!chosen.correct;
+
+  answers.forEach((el, i) => {
+    el.classList.add('locked');
+    if (q.answers[i].correct) el.classList.add('correct');
+  });
+  if (!isCorrect) answers[idx].classList.add('wrong');
+
+  if (isCorrect) score += 1;
+
+  results.push({
+    q: q.q,
+    ok: isCorrect,
+    chosen: chosen.text,
+    correct: q.answers[correctIndex].text
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback ' + (isCorrect ? 'good' : 'bad');
+  fb.textContent = isCorrect ? 'Dobrze ✅' : 'Źle ❌ — poprawna odpowiedź jest podświetlona na zielono.';
+  document.getElementById('scorePill').textContent = 'Wynik: ' + score;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function skipQuestion() {
+  if (locked) return;
+  locked = true;
+
+  const q = active[current];
+  const answers = [...document.querySelectorAll('.answer')];
+  const correctIndex = q.answers.findIndex(a => a.correct);
+
+  answers.forEach((el, i) => {
+    el.classList.add('locked');
+    if (q.answers[i].correct) el.classList.add('correct');
+  });
+
+  results.push({
+    q: q.q,
+    ok: false,
+    chosen: 'Pominięto',
+    correct: q.answers[correctIndex].text
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback bad';
+  fb.textContent = 'Pominięte — poprawna odpowiedź jest podświetlona na zielono.';
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  if (current < active.length - 1) {
+    current += 1;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function getGitHubIssueUrl(q) {
+  const host = window.location.hostname;
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+
+  let owner = '';
+  let repo = '';
+
+  if (host.endsWith('.github.io')) {
+    owner = host.replace('.github.io', '');
+    repo = pathParts[0] || '';
+  }
+
+  const title = '[Błąd w pytaniu] ' + q.q.slice(0, 80);
+
+  const correct = q.answers.find(a => a.correct);
+  const body =
+`Zgłaszam błąd w pytaniu.
+
+**Pytanie w aktualnym zestawie:** ${current + 1} / ${active.length}
+**Źródło:** ${q.source === 'zdjęcie' ? 'pytanie ze zdjęcia' : 'pytanie z tekstu'}
+
+**Treść pytania:**
+${q.q}
+
+**Odpowiedzi:**
+${q.answers.map((a, i) => `${String.fromCharCode(65+i)}. ${a.text}`).join('\n')}
+
+**Poprawna odpowiedź według testu:**
+${correct ? correct.text : 'brak'}
+
+**Co jest nie tak?**
+Opisz tutaj, co trzeba poprawić:
+`;
+
+  if (owner && repo) {
+    return 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' +
+      encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+
+  const fallback = 'Nie udało się automatycznie wykryć repozytorium GitHub.\n\n' +
+    'Skopiuj zgłoszenie i wklej je ręcznie w GitHub Issues:\n\n' +
+    title + '\n\n' + body;
+  alert(fallback);
+  return null;
+}
+
+function reportQuestion() {
+  const q = active[current];
+  const url = getGitHubIssueUrl(q);
+  if (url) window.open(url, '_blank');
+}
+
+function showResult() {
+  document.getElementById('progress').style.width = '100%';
+  showScreen('resultScreen');
+  const percent = active.length ? Math.round(score / active.length * 100) : 0;
+  document.getElementById('finalScore').textContent = score + ' / ' + active.length;
+  document.getElementById('finalPercent').textContent = percent + '%';
+
+  let txt = 'Dobry trening — możesz wylosować kolejny zestaw.';
+  if (percent >= 90) txt = 'Mega wynik. To już wygląda bardzo pewnie.';
+  else if (percent >= 70) txt = 'Jest dobrze. Warto powtórzyć pytania, które wpadły źle.';
+  else if (percent >= 50) txt = 'Połowa za Tobą. Jeszcze kilka rund i będzie dużo lepiej.';
+  else txt = 'To była rozgrzewka. Zrób kolejne podejście i utrwal zielone odpowiedzi.';
+  document.getElementById('resultText').textContent = txt;
+
+  const review = document.getElementById('reviewBox');
+  review.innerHTML = '<h3>Podsumowanie odpowiedzi</h3>';
+  results.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = '<b>' + (i+1) + '. ' + r.q + '</b>' +
+      '<span class="' + (r.ok ? 'ok' : 'no') + '">' + (r.ok ? 'Dobrze' : 'Źle') + '</span><br>' +
+      '<small>Twoja odpowiedź: ' + r.chosen + '</small><br>' +
+      '<small>Poprawna: ' + r.correct + '</small>';
+    review.appendChild(div);
+  });
+}
+
+function backHome() {
+  showScreen('startScreen');
+}
+
+initCounts();
+</script>
+</body>
+</html>
